@@ -142,7 +142,7 @@
 
     const client = mqtt.connect("wss://broker.emqx.io:8084/mqtt", { clientId: "Web_" + Math.random().toString(16).substr(2, 8) });
     
-    function startOfflineTimer(id, ms = 31000) {
+    function startOfflineTimer(id, ms = 61000) {
         clearTimeout(offlineTimers[id]); 
         offlineTimers[id] = setTimeout(() => {
             const deviceLabel = document.getElementById(`device-text-${id}`);
@@ -178,7 +178,7 @@
             if (status === "RESET_DONE" || status === "ONLINE") {
                 deviceLabel.innerText = "Máy đã ONLINE";
                 deviceLabel.style.color = "#a6e3a1"; 
-                startOfflineTimer(id, 31000);
+                startOfflineTimer(id, 61000);
             }
             else if (status === "RESETTING") {
                 deviceLabel.innerText = "Đang reset...";
