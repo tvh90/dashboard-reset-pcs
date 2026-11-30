@@ -113,7 +113,7 @@
 
 <script>
     const devices = [
-        "H14", "H15", "H16", "H20", "H43"
+        "H14", "H15", "H23"
     ];
     const offlineTimers = {}; 
 
@@ -183,7 +183,7 @@
             else if (status === "RESETTING") {
                 deviceLabel.innerText = "Đang reset...";
                 deviceLabel.style.color = "#fab387"; 
-                startOfflineTimer(id, 40000); 
+                startOfflineTimer(id, 80000); 
             }
             else if (status === "OFFLINE") {
                 deviceLabel.innerText = "Máy đã OFFLINE";
